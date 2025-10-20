@@ -7,9 +7,9 @@
     <style>
         body {
             padding-top: 10vh;
-            text-align: center;
             background-color: #0b0e12;
             color: #70c3ff;
+            text-align: center;
         }
 
         label {
@@ -18,28 +18,25 @@
         }
 
         input {
-            text-align: center;
             width: 100px;
             margin: 2px;
+            margin-right: 15%;
             border-radius: 5px;
             background-color: #232525;
             color: white;
+            text-align: center;
         }
 
         .container {
-            background-color: #161b22;
             max-width: 300px;
-            border-radius: 1em;
-            padding: 1px 0 20px 0;
             margin: auto;
+            padding: 1px 0 20px 0;
+            border-radius: 1em;
+            background-color: #161b22;
         }
 
         .input {
             text-align: right;
-        }
-
-        .plus {
-            margin-right: 10%;
         }
     </style>
 </head>
@@ -49,56 +46,18 @@
 
         <h2>Aster Fall time</h2>
         <div class="input" id="AF">
-            <label for="AFyears">Years: </label><input id="AFyears" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span> <br />
-
-            <label for="AFmonths">Months: </label><input id="AFmonths" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span> <br />
-
-            <label for="AFdays">Days: </label><input id="AFdays" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span> <br />
-
-            <label for="AFTotalDays">Total Days: </label><input id="AFTotalDays" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span>
+            <label for="AFyears">Years: </label><input id="AFyears" type="number" oninput="converter(this)" value="0"><br />
+            <label for="AFmonths">Months: </label><input id="AFmonths" type="number" oninput="converter(this)" value="0"><br />
+            <label for="AFdays">Days: </label><input id="AFdays" type="number" oninput="converter(this)" value="0"><br />
+            <label for="AFTotalDays">Total Days: </label><input id="AFTotalDays" type="number" oninput="converter(this)" value="0">
         </div>
 
         <h2>Settled Galaxy time</h2>
         <div class="input" id="SG">
-            <label for="SGyears">Years: </label><input id="SGyears" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span> <br />
-
-            <label for="SGmonths">Months: </label><input id="SGmonths" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span> <br />
-
-            <label for="SGdays">Days: </label><input id="SGdays" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span> <br />
-
-            <label for="SGTotalDays">Total Days: </label><input id="SGTotalDays" type="text" oninput="converter(this)" value="0">
-            <span>
-                <button onclick="minus(this)">-</button>
-                <button onclick="plus(this)" class="plus">+</button>
-            </span>
+            <label for="SGyears">Years: </label><input id="SGyears" type="number" oninput="converter(this)" value="0"><br />
+            <label for="SGmonths">Months: </label><input id="SGmonths" type="number" oninput="converter(this)" value="0"><br />
+            <label for="SGdays">Days: </label><input id="SGdays" type="number" oninput="converter(this)" value="0"><br />
+            <label for="SGTotalDays">Total Days: </label><input id="SGTotalDays" type="number" oninput="converter(this)" value="0">
         </div>
 
         <br />
@@ -124,45 +83,40 @@
             }
 
             if (!id.includes('Total')) {
-                days = Math.max(Number(input[0].value), 0) * 365
-                days += Math.max(Number(input[1].value), 0) * 30.41
-                days += Math.max(Number(input[2].value), 0)
-                input[3].value = days.toLocaleString()
+                days = Math.max(input[0].value, 0) * 365
+                console.log(input[0].value)
+                console.log('!total', days)
+                days += Math.max(input[1].value, 0) * 30.41
+                console.log(days)
+                days += Math.max(input[2].value, 0)
+                console.log(days)
+                input[3].value = Number(days.toFixed(2))
             } else {
-                days = Math.max(Number(input[3].value), 0)
+                days = Math.max(input[3].value, 0)
+                console.log(days)
                 years = Math.floor(days / 365)
                 months = Math.floor((days - years * 365) / 30.41)
-                input[0].value = years.toLocaleString()
-                input[1].value = months.toLocaleString()
-                input[2].value = (days - years * 365 - Math.floor(months * 30.41)).toLocaleString()
+                input[0].value = years
+                input[1].value = months
+                input[2].value = Number((days - years * 365 - Math.floor(months * 30.41)).toFixed(2))
             }
+                console.log(days)
 
             if (id.includes('AF')) { days = days * 215 } else { days = days / 215 }
+                console.log(days)
 
             years = Math.floor(days / 365)
             months = Math.floor((days - years * 365) / 30.41)
-            output[0].value = years.toLocaleString()
-            output[1].value = months.toLocaleString()
-            output[2].value = (days - years * 365 - Math.floor(months * 30.41)).toLocaleString()
-            output[3].value = days.toLocaleString()
+            output[0].value = years
+            output[1].value = months
+            output[2].value = Number((days - years * 365 - Math.floor(months * 30.41)).toFixed(2))
+            output[3].value = Number(days.toFixed(2))
         }
 
         function reset() {
             document.querySelectorAll('input').forEach(element => {
                 element.value = 0
             });
-        }
-
-        function minus(node) {
-            const input = document.querySelector(`#${node.parentElement.previousSibling.previousSibling.id}`)
-            input.value = Math.max((Number(input.value) - 1), 0).toLocaleString()
-            converter(input)
-        }
-
-        function plus(node) {
-            const input = document.querySelector(`#${node.parentElement.previousSibling.previousSibling.id}`)
-            input.value = Math.max((Number(input.value) + 1), 0).toLocaleString()
-            converter(input)
         }
     </script>
 </body>
