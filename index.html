@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aster Fall Time Converter</title>
+    <style>
+        body {
+            padding-top: 10vh;
+            text-align: center;
+            background-color: #0b0e12;
+            color: #70c3ff;
+        }
+
+        label {
+            padding-right: 5px;
+            text-align: right;
+        }
+
+        input {
+            text-align: center;
+            width: 100px;
+            margin: 2px;
+            border-radius: 5px;
+            background-color: #232525;
+            color: white;
+        }
+
+        .container {
+            background-color: #161b22;
+            max-width: 300px;
+            border-radius: 1em;
+            padding: 1px 0 20px 0;
+            margin: auto;
+        }
+
+        .input {
+            text-align: right;
+        }
+
+        .plus {
+            margin-right: 10%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Aster Fall Time Converter</h1>
+    <div class="container">
+
+        <h2>Aster Fall time</h2>
+        <div class="input" id="AF">
+            <label for="AFyears">Years: </label><input id="AFyears" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span> <br />
+
+            <label for="AFmonths">Months: </label><input id="AFmonths" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span> <br />
+
+            <label for="AFdays">Days: </label><input id="AFdays" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span> <br />
+
+            <label for="AFTotalDays">Total Days: </label><input id="AFTotalDays" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span>
+        </div>
+
+        <h2>Settled Galaxy time</h2>
+        <div class="input" id="SG">
+            <label for="SGyears">Years: </label><input id="SGyears" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span> <br />
+
+            <label for="SGmonths">Months: </label><input id="SGmonths" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span> <br />
+
+            <label for="SGdays">Days: </label><input id="SGdays" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span> <br />
+
+            <label for="SGTotalDays">Total Days: </label><input id="SGTotalDays" type="text" oninput="converter(this)" value="0">
+            <span>
+                <button onclick="minus(this)">-</button>
+                <button onclick="plus(this)" class="plus">+</button>
+            </span>
+        </div>
+
+        <br />
+        <button onclick="reset()">Reset</button>
+
+    </div>
+
+    <h6>note: this assumes year of length 365 days and month of 30.41 days</h6>
+
+    <script>
+        function converter(node) {
+            const AFinputs = document.querySelectorAll('#AF input')
+            const SGinputs = document.querySelectorAll('#SG input')
+            const id = node.id
+            let input, output, days, months, years
+
+            if (id.includes('AF')) {
+                input = AFinputs
+                output = SGinputs
+            } else {
+                input = SGinputs
+                output = AFinputs
+            }
+
+            if (!id.includes('Total')) {
+                days = Math.max(Number(input[0].value), 0) * 365
+                days += Math.max(Number(input[1].value), 0) * 30.41
+                days += Math.max(Number(input[2].value), 0)
+                input[3].value = days.toLocaleString()
+            } else {
+                days = Math.max(Number(input[3].value), 0)
+                years = Math.floor(days / 365)
+                months = Math.floor((days - years * 365) / 30.41)
+                input[0].value = years.toLocaleString()
+                input[1].value = months.toLocaleString()
+                input[2].value = (days - years * 365 - Math.floor(months * 30.41)).toLocaleString()
+            }
+
+            if (id.includes('AF')) { days = days * 215 } else { days = days / 215 }
+
+            years = Math.floor(days / 365)
+            months = Math.floor((days - years * 365) / 30.41)
+            output[0].value = years.toLocaleString()
+            output[1].value = months.toLocaleString()
+            output[2].value = (days - years * 365 - Math.floor(months * 30.41)).toLocaleString()
+            output[3].value = days.toLocaleString()
+        }
+
+        function reset() {
+            document.querySelectorAll('input').forEach(element => {
+                element.value = 0
+            });
+        }
+
+        function minus(node) {
+            const input = document.querySelector(`#${node.parentElement.previousSibling.previousSibling.id}`)
+            input.value = Math.max((Number(input.value) - 1), 0).toLocaleString()
+            converter(input)
+        }
+
+        function plus(node) {
+            const input = document.querySelector(`#${node.parentElement.previousSibling.previousSibling.id}`)
+            input.value = Math.max((Number(input.value) + 1), 0).toLocaleString()
+            converter(input)
+        }
+    </script>
+</body>
+</html>
